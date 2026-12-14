@@ -20,7 +20,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 function parseOutput(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--output" && argv[i + 1]) return argv[i + 1];
-    if (argv[i].startsWith("--output=")) return argv[i].slice("--output=".length);
+    if (argv[i].startsWith("--output=") && argv[i].length > "--output=".length) {
+      return argv[i].slice("--output=".length);
+    }
   }
   return "/output/entry.png";
 }
@@ -54,4 +56,4 @@ copyFileSync(source, output);
 chmodSync(output, 0o644);
 
 const bytes = statSync(output).size;
-console.log(`wrote ${output} (${bytes} bytes) from ${source}`);
+console.log(`Ember Banner entry ready: wrote ${output} (${bytes} bytes) from ${source}`);
